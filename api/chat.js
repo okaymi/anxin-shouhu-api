@@ -57,13 +57,13 @@ module.exports = async function handler(req, res) {
 3. 如為 RED：語氣堅定冷靜，叮囑立即坐低保持安全、已通知家人，並提醒如講不出聲請長按下方紅色 SOS 掣求救。
 4. 嚴格遵守非醫療診斷邊界：絕不作出確診或保證「無中風」，文末簡短提醒此為輔助提示，如有不適須盡快求醫。`;
 
-  const MODELS = [
+const MODELS = [
+    'nvidia/nemotron-3-ultra-550b-a55b:free',
     'google/gemma-4-26b-a4b-it:free',
     'google/gemma-4-31b-it:free',
-    'nvidia/nemotron-3.5-super-vl:free',
     'openrouter/free'
   ];
-
+  
   let lastError = 'All models failed';
 
   for (const model of MODELS) {
@@ -76,10 +76,10 @@ module.exports = async function handler(req, res) {
           'HTTP-Referer': 'https://anxin-shouhu.vercel.app',
           'X-Title': 'Anxin Shouhu AI Agent'
         },
-        body: JSON.stringify({
+body: JSON.stringify({
           model,
           temperature: 0.45,
-          max_tokens: 320,
+          max_tokens: 1024,
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: userText }
